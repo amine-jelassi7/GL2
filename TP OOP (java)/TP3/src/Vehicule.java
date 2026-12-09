@@ -1,4 +1,4 @@
-abstract class Vehicule {
+public abstract class Vehicule {
     protected String immatriculation;
     protected String marque;
 
