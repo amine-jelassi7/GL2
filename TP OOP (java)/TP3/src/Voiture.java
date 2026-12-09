@@ -1,21 +1,23 @@
-public class Voiture extends Vehicule{
-
+public class Voiture extends Vehicule {
     private int nbPlaces;
 
-    public Voiture (String immatriculation , String marque, int nbPlaces)
-    {
+    public Voiture(String immatriculation, String marque, int nbPlaces) {
         super(immatriculation, marque);
         this.nbPlaces = nbPlaces;
     }
 
     @Override
-    double calculerCoutLocation(int nbJours) {
-        return nbJours * 80.0;
+    public double calculerCoutLocation(int nbJours) {
+        return 80.0 * nbJours;
     }
 
     @Override
-    void afficherDetails() {
-        System.out.println("Voiture");
-        System.out.println(this.toString());
+    public String toString() {
+        return super.toString() + ", Nombre de places : " + nbPlaces;
+    }
+
+    @Override
+    public void afficherDetails() {
+        System.out.println("Type : Voiture | " + this.toString());
     }
 }
