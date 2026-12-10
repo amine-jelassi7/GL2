@@ -10,6 +10,11 @@ public class Camion extends VehiculeUtilitaire{
     }
 
     @Override
+    public String toString() {
+        return super.toString() + ", Charge max : " + chargeMaxKg + " kg";
+    }
+
+    @Override
     public void afficherDetails() {
         System.out.println("Type : Camion | " + this.toString());
     }
