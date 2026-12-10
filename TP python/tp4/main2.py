@@ -1,9 +1,30 @@
+from functools import wraps
+
+
+from functools import wraps
+
+def memoize(func):
+    cache = {}
+    @wraps(func)
+    def wrapper(n):
+        if n not in cache:
+            cache[n] = func(n)
+        return cache[n]
+    return wrapper
+
+@memoize
+def fibonacci(n):
+    if n <= 1:
+        return n
+    return fibonacci(n - 1) + fibonacci(n - 2)
+
 
 def compteur(func):
+    @wraps(func)
     def wrapper():
         wrapper.count+=1
         print(f"Appel n°{wrapper.count} de la fonction {func.__name__}")
-        return func()
+        func()
     wrapper.count = 0
     return wrapper
 
@@ -15,7 +36,5 @@ def say_hello():
 
 
 if __name__ == "__main__" : 
-    say_hello()
-    say_hello()
-    say_hello()
-    say_hello()
+    print(fibonacci(10))   # 55
+    print(fibonacci(100))  # 354224848179261915075 
