@@ -1,0 +1,55 @@
+
+
+MoyenPaiement
+
+- changer classe en classe abstraite car on l instance jamais directement
+
+- mettre + titulaire en - titulaire (rendre prive) pour l encapsulation (l enonce dit qu il doit etre masque)
+
+- ajouter static sur nbPaiements int car c est un compteur partage par tous les objets
+
+- rendre calculerFrais(double montant) abstraite et chaque sous classe fait son propre calcul
+
+- ajouter la methode abstraite payer(double montant) throws SoldeInsuffisantException pour le polymorphisme
+
+- ajouter les getters et setters en protected #getTitulaire , #getSolde , #setSolde(double solde) pour les sous classes
+
+
+
+CarteBancaire
+
+- changer  double calculerFrais (double montant) en public  + double calculerFrais (double montant) car on peut pas reduire la visibilite d une methode publique
+
+- ajouter throws SoldeInsuffisantException sur payer montant double void en cas de plafond depasse ou solde insuffisant
+
+- ajouter public void rembourser(double montant) obligatoire car la classe implemente Remboursable
+
+
+
+Portefeuille
+
+- remplacer implements MoyenPaiement par extends de MoyenPaiement car c est une classe abstraite
+
+- supprimer implements Remboursable et public void rembourser(double montant) car seule la carte bancaire est remboursable
+
+- ajouter le constructeur public Portefeuille (String titulaire ,double solde) pour initialiser les attributs via super
+
+- ajouter + double calculerFrais (double montant) qui retourne 0 car pas de frais
+
+- ajouter throws SoldeInsuffisantException sur + void payer (double montant)  si le solde est insuffisant
+
+
+
+Remboursable
+
+- changer - TAUX_REMBOURSEMENT en + TAUX_REMBOURSEMENT double = 0.9 static final car c est une constante d interface
+
+- mettre + void afficherRecu  en default car c est un affichage commun a toutes les classes
+
+
+
+SoldeInsuffisantException
+
+- herite de Exception car c est une exception checked
+
+- renommer le constructeur (String message) en SoldeInsuffisantException (String message) le constructeur porte le nom de la classe
